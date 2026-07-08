@@ -1,2 +1,2 @@
 # FreedomDiVe
-Code will be available at soon.
+Code will be available soon.
