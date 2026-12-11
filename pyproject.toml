@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "freedomdive"
+version = "3.0.0"
+description = "Official implementation of FreedomDiVe: Task-free image fusion via marginal distribution-based diffusion variational estimation (extended to heteroscedastic Gaussianization)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "Zihan Gui", email = "syro_gzh@whu.edu.cn"},
+]
+dependencies = [
+    "torch>=2.0.0",
+    "numpy>=1.23.0",
+    "scipy>=1.10.0",
+    "Pillow>=9.5.0",
+    "tqdm>=4.64.0",
+]
+
+[project.optional-dependencies]
+tables = ["matplotlib>=3.7.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

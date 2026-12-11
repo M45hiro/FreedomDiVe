@@ -1,0 +1,139 @@
+% Requires: \usepackage{booktabs}
+\begin{table}[htbp]
+\centering
+\caption{Leave-one-out ablation of FreedomDiVe++ modules on clean lytro_color.}
+\label{tab:ablation_clean_lytro_color}
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Ablation Variant} & \textbf{SCD ↑} & \textbf{AG ↑} & \textbf{EN ↑} & \textbf{SD ↑} & \textbf{SF ↑} & \textbf{Qabf ↑} & \textbf{VIFF ↑} & \textbf{CF ↑} \\
+\midrule
+w/o Hetero. Precision & 0.442 & 5.44 & 7.49 & 55.24 & 12.63 & 0.6357 & 0.5657 & \underline{61.7} \\
+w/o Guided Pyramid & \underline{0.519} & \textbf{7.55} & \underline{7.52} & \textbf{56.89} & \textbf{18.48} & \textbf{0.7409} & \textbf{0.6531} & 61.6 \\
+w/o Uncertainty Guidance & 0.516 & 7.28 & 7.52 & 56.63 & \underline{17.59} & 0.7392 & 0.6418 & 61.7 \\
+w/o VP-Coupling & 0.481 & 7.25 & 7.51 & 56.46 & 17.54 & 0.7381 & 0.6382 & 61.7 \\
+w/o RM-DeGauss & 0.387 & 5.60 & 7.49 & 55.67 & 13.16 & 0.5542 & 0.4757 & \textbf{61.7} \\
+w/o RMS Contrast & 0.514 & 7.27 & 7.52 & 56.60 & 17.56 & 0.7394 & 0.6414 & 61.7 \\
+w/o Precision Chroma & \textbf{0.521} & \underline{7.28} & \textbf{7.52} & \underline{56.63} & 17.56 & \underline{0.7402} & \underline{0.6424} & 56.4 \\
+w/o Diffusion Prior & 0.513 & 7.26 & 7.52 & 56.59 & 17.55 & 0.7395 & 0.6416 & 61.7 \\
+\midrule
+\textbf{FreedomDiVe++ (Full)} & 0.514 & 7.27 & 7.52 & 56.60 & 17.56 & 0.7394 & 0.6414 & 61.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Leave-one-out ablation of FreedomDiVe++ modules on clean mefb.}
+\label{tab:ablation_clean_mefb}
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Ablation Variant} & \textbf{SCD ↑} & \textbf{AG ↑} & \textbf{EN ↑} & \textbf{SD ↑} & \textbf{SF ↑} & \textbf{Qabf ↑} & \textbf{VIFF ↑} & \textbf{CF ↑} \\
+\midrule
+w/o Hetero. Precision & \textbf{0.896} & 6.46 & 7.05 & 48.46 & 15.26 & 0.7614 & 0.8178 & 40.5 \\
+w/o Guided Pyramid & -0.504 & \textbf{9.90} & \textbf{7.50} & \textbf{57.23} & \textbf{22.84} & 0.7558 & 0.8011 & \textbf{44.3} \\
+w/o Uncertainty Guidance & 0.485 & 9.52 & \underline{7.27} & 51.95 & 22.49 & \underline{0.8116} & \textbf{0.9158} & 42.8 \\
+w/o VP-Coupling & 0.488 & 9.53 & 7.27 & 52.01 & \underline{22.55} & 0.8048 & 0.8949 & 42.8 \\
+w/o RM-DeGauss & 0.451 & 6.92 & 7.26 & 51.47 & 16.02 & 0.5822 & 0.5600 & 42.9 \\
+w/o RMS Contrast & 0.394 & 9.00 & 7.20 & 49.20 & 21.23 & \textbf{0.8192} & 0.8944 & \underline{43.1} \\
+w/o Precision Chroma & \underline{0.494} & \underline{9.55} & 7.26 & \underline{52.18} & 22.55 & 0.8111 & \underline{0.9158} & 34.0 \\
+w/o Diffusion Prior & 0.484 & 9.51 & 7.27 & 51.93 & 22.47 & 0.8114 & 0.9147 & 42.8 \\
+\midrule
+\textbf{FreedomDiVe++ (Full)} & 0.484 & 9.51 & 7.27 & 51.94 & 22.47 & 0.8103 & 0.9119 & 42.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Leave-one-out ablation of FreedomDiVe++ modules on clean roadscene.}
+\label{tab:ablation_clean_roadscene}
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Ablation Variant} & \textbf{SCD ↑} & \textbf{AG ↑} & \textbf{EN ↑} & \textbf{SD ↑} & \textbf{SF ↑} & \textbf{Qabf ↑} & \textbf{VIFF ↑} & \textbf{CF ↑} \\
+\midrule
+w/o Hetero. Precision & \textbf{1.628} & 5.02 & 7.03 & 38.21 & 10.80 & 0.5075 & 0.3584 & \underline{23.0} \\
+w/o Guided Pyramid & 1.243 & \textbf{6.80} & \textbf{7.37} & \textbf{46.53} & \textbf{15.46} & 0.5891 & 0.4179 & 22.9 \\
+w/o Uncertainty Guidance & 1.590 & \underline{6.32} & \underline{7.16} & \underline{41.77} & \underline{14.35} & \underline{0.5941} & \underline{0.4314} & 22.9 \\
+w/o VP-Coupling & 1.590 & 6.27 & 7.15 & 41.62 & 14.28 & 0.5896 & 0.4244 & 22.9 \\
+w/o RM-DeGauss & 1.586 & 5.18 & 7.14 & 41.24 & 11.81 & 0.5069 & 0.3529 & 22.9 \\
+w/o RMS Contrast & 1.409 & 5.37 & 6.95 & 35.52 & 12.18 & 0.5690 & 0.4094 & \textbf{23.1} \\
+w/o Precision Chroma & \underline{1.592} & 6.31 & 7.16 & 41.75 & 14.34 & 0.5940 & 0.4313 & 11.0 \\
+w/o Diffusion Prior & 1.591 & 6.31 & 7.16 & 41.72 & 14.33 & \textbf{0.5941} & \textbf{0.4317} & 22.9 \\
+\midrule
+\textbf{FreedomDiVe++ (Full)} & 1.591 & 6.31 & 7.16 & 41.73 & 14.33 & 0.5937 & 0.4309 & 22.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Leave-one-out ablation on noisy lytro_color (sigma=25/255).}
+\label{tab:ablation_noisy_lytro_color}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Ablation Variant} & \textbf{PSNR ↑ (dB)} & \textbf{SCD ↑} & \textbf{AG} & \textbf{Qabf ↑} & \textbf{VIFF ↑} & \textbf{Noise σ ↓} \\
+\midrule
+w/o Hetero. Precision & 26.89 & 0.238 & 5.40 & 0.3076 & 0.2938 & \underline{1.47} \\
+w/o Guided Pyramid & \textbf{28.04} & 0.242 & 6.21 & \underline{0.3715} & \textbf{0.2990} & 1.60 \\
+w/o Uncertainty Guidance & 22.44 & 0.134 & 18.33 & \textbf{0.3875} & 0.2417 & 13.34 \\
+w/o VP-Coupling & 25.30 & -0.106 & 2.90 & 0.2552 & 0.2908 & \textbf{0.50} \\
+w/o RM-DeGauss & 27.36 & 0.211 & 6.65 & 0.3413 & 0.2787 & 1.85 \\
+w/o RMS Contrast & 27.90 & -0.014 & 5.82 & 0.3557 & 0.2975 & 1.51 \\
+w/o Precision Chroma & 26.59 & \underline{0.246} & 6.03 & 0.3625 & \underline{0.2988} & 1.56 \\
+w/o Diffusion Prior & 27.40 & 0.204 & 7.63 & 0.3575 & 0.2851 & 2.37 \\
+\midrule
+\textbf{FreedomDiVe++ (Full)} & \underline{27.93} & \textbf{0.247} & 6.04 & 0.3624 & 0.2986 & 1.57 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Leave-one-out ablation on noisy mefb (sigma=25/255).}
+\label{tab:ablation_noisy_mefb}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Ablation Variant} & \textbf{PSNR ↑ (dB)} & \textbf{SCD ↑} & \textbf{AG} & \textbf{Qabf ↑} & \textbf{VIFF ↑} & \textbf{Noise σ ↓} \\
+\midrule
+w/o Hetero. Precision & 19.02 & \textbf{0.666} & 5.37 & 0.2923 & 0.3214 & \underline{1.75} \\
+w/o Guided Pyramid & 15.13 & -0.568 & 10.24 & 0.3982 & 0.2786 & 3.61 \\
+w/o Uncertainty Guidance & 20.64 & 0.375 & 23.54 & 0.4038 & 0.2868 & 16.79 \\
+w/o VP-Coupling & \underline{25.46} & 0.350 & 5.75 & 0.3715 & \textbf{0.3517} & \textbf{1.72} \\
+w/o RM-DeGauss & 24.87 & 0.425 & 10.25 & 0.3688 & 0.3045 & 3.57 \\
+w/o RMS Contrast & 25.05 & 0.269 & 8.69 & 0.4050 & 0.3328 & 3.08 \\
+w/o Precision Chroma & 23.84 & \underline{0.436} & 9.61 & \textbf{0.4089} & \underline{0.3360} & 3.40 \\
+w/o Diffusion Prior & 25.22 & 0.436 & 10.81 & 0.4021 & 0.3293 & 4.09 \\
+\midrule
+\textbf{FreedomDiVe++ (Full)} & \textbf{25.62} & 0.434 & 9.61 & \underline{0.4087} & 0.3357 & 3.40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Leave-one-out ablation on noisy roadscene (sigma=25/255).}
+\label{tab:ablation_noisy_roadscene}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Ablation Variant} & \textbf{PSNR ↑ (dB)} & \textbf{SCD ↑} & \textbf{AG} & \textbf{Qabf ↑} & \textbf{VIFF ↑} & \textbf{Noise σ ↓} \\
+\midrule
+w/o Hetero. Precision & 24.38 & \textbf{1.560} & 6.29 & 0.2274 & 0.1527 & 2.59 \\
+w/o Guided Pyramid & 23.10 & 1.291 & 7.61 & \textbf{0.3003} & 0.1637 & 2.96 \\
+w/o Uncertainty Guidance & 20.88 & 1.412 & 21.50 & 0.2658 & 0.1238 & 16.47 \\
+w/o VP-Coupling & 25.32 & 1.426 & 2.57 & 0.1565 & 0.1575 & \textbf{0.76} \\
+w/o RM-DeGauss & \underline{26.45} & 1.530 & 8.37 & 0.2780 & 0.1578 & 3.47 \\
+w/o RMS Contrast & 25.42 & 1.316 & 5.95 & 0.2555 & 0.1649 & \underline{2.37} \\
+w/o Precision Chroma & 25.04 & 1.541 & 7.13 & \underline{0.2837} & \textbf{0.1679} & 2.84 \\
+w/o Diffusion Prior & 26.12 & 1.527 & 9.37 & 0.2796 & 0.1595 & 4.09 \\
+\midrule
+\textbf{FreedomDiVe++ (Full)} & \textbf{26.88} & \underline{1.541} & 7.15 & 0.2836 & \underline{0.1677} & 2.85 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
