@@ -1,7 +1,8 @@
 # FreedomDiVe
 
-**Official Implementation of *"FreedomDiVe: Task-free image fusion via marginal distribution-based diffusion variational estimation"***
+**Official Implementation of *"FreedomDiVe: Task-free image fusion via marginal distribution-based diffusion variational estimation"*** (*Pattern Recognition*, Vol. 180, 114400, 2026)
 
+[![Pattern Recognition 2026](https://img.shields.io/badge/Pattern%20Recognition-2026-005599.svg)](https://doi.org/10.1016/j.patcog.2026.114400)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
 [![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c.svg)](https://pytorch.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -227,11 +228,15 @@ See [docs/tables/table_sota_comparison.pdf](docs/tables/table_sota_comparison.pd
 If you find this work or codebase useful in your research, please cite:
 
 ```bibtex
-@article{freedomdive,
-  title   = {FreedomDiVe: Task-free image fusion via marginal distribution-based diffusion variational estimation},
-  author  = {Gui, Zihan and others},
-  journal = {arXiv preprint},
-  year    = {2025}
+@article{gui2026freedomdive,
+  title     = {FreedomDiVe: Task-free image fusion via marginal distribution-based diffusion variational estimation},
+  author    = {Gui, Zihan and Huang, He and Yang, Guangyi and Liu, Jun and Ma, Jun and He, Wei},
+  journal   = {Pattern Recognition},
+  volume    = {180},
+  pages     = {114400},
+  year      = {2026},
+  publisher = {Elsevier},
+  doi       = {10.1016/j.patcog.2026.114400}
 }
 ```
 
