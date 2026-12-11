@@ -1,6 +1,6 @@
 # FreedomDiVe
 
-**Official Implementation of *"FreedomDiVe: Task-free image fusion via marginal distribution-based diffusion variational estimation"*** (*Pattern Recognition*, Vol. 180, 114400, 2026)
+**Official Implementation of *"FreedomDiVe: Task-free image fusion via marginal distribution-based diffusion variational estimation"*** — *Pattern Recognition*, Vol. 180, 114400, 2026
 
 [![Pattern Recognition 2026](https://img.shields.io/badge/Pattern%20Recognition-2026-005599.svg)](https://doi.org/10.1016/j.patcog.2026.114400)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
@@ -24,18 +24,48 @@
 - **Multi-Exposure Image Fusion (MEF)** — e.g., MEFB
 - **Noisy-Sensor Multi-Task Fusion** — automatic zero-shot denoising & natural-manifold restoration under thermal/low-light sensor corruption
 
-### Theoretical Formulation ([Methodology PDF](docs/FreedomDiVe_Methodology_v3.pdf))
+### Theoretical Formulation
 
-Rather than imposing task-specific heuristics in heterogeneous pixel spaces, FreedomDiVe embeds source images into a **shared Gaussian latent space** via forward diffusion, performs distribution-level variational fusion, and denoises back onto the natural image manifold:
+Rather than imposing task-specific heuristics in heterogeneous pixel spaces, FreedomDiVe embeds source images into a **shared Gaussian latent space** via forward diffusion, performs distribution-level variational fusion, and denoises back onto the natural image manifold (see [docs/FreedomDiVe_Methodology_v3.pdf](docs/FreedomDiVe_Methodology_v3.pdf) for full proofs and Algorithm 1):
 
-1. **Stage 1 — Heteroscedastic Gaussian-Latent KL Barycenter & Bayesian Uncertainty (`src/freedomdive/precision.py`)**:
+1. **Stage 1 — Heteroscedastic Gaussian-Latent KL Barycenter & Bayesian Uncertainty**:
    Models each source observation with a task-free local precision (inverse variance) field $\Lambda_u(x), \Lambda_v(x) \succ 0$ derived from noise-thresholded multi-scale Fisher structural energy, regional saliency, and dual dynamic-range reliability. Computing the exact KL barycenter across an edge-guided full-depth Laplacian pyramid yields a halo-free variational anchor $m^\star$, while the heteroscedastic mixture variance + universal Donoho–Johnstone MAD noise estimator naturally expose a **Bayesian Uncertainty Map** $U(x) \in [0, 1]$.
-2. **Stage 2 — Uncertainty-Guided Pixelwise Variance-Preserving Diffusion (`src/freedomdive/core.py`)**:
+2. **Stage 2 — Uncertainty-Guided Pixelwise Variance-Preserving Diffusion**:
    Derives a spatially adaptive tempered Product-of-Experts (PoE) conditional score:
    $$\epsilon_{\text{cond}}(x_t^\star, t) = \Omega_t(x) \odot \epsilon_\theta(x_t^\star, t) + \big(1 - \Omega_t(x)\big) \odot \epsilon_{\text{src}}(x_t^\star, t), \qquad \epsilon_{\text{src}}(x_t^\star, t) = \frac{x_t^\star - \sqrt{\bar\alpha_t}\,m^\star}{\sqrt{1 - \bar\alpha_t}}$$
    with pixelwise **Variance-Preserving Coupled-Noise NCL** guaranteeing $\operatorname{Var}(\text{noise in } x_t^\star(x)) \equiv 1 - \bar\alpha_t$ strictly at every pixel and timestep, noise-adaptive mid-manifold initialization $t_{\text{start}}^{\text{eff}}$, and uncertainty-masked Free-Manifold Release. Setting uniform scalar precisions ($\Lambda_u = \Lambda_v = \sigma^{-2}I$) and constant $\Omega_t \equiv \frac{1}{3}\mathbf{1}$ recovers the original homoscedastic formulation identically (`FreedomDiVeBase`).
-3. **Stage 3 — Confidence-Gated Residual Multi-Scale De-Gaussianization & Harmonization (`src/freedomdive/degauss.py`)**:
+3. **Stage 3 — Confidence-Gated Residual Multi-Scale De-Gaussianization & Harmonization**:
    Restores strictly the missing sub-256px high-frequency residual $(D_{\text{target}}^{(k)} - D_{\text{diff}}^{(k)})$ modulated by Donoho BayesShrink soft-thresholding (exact identity on clean images) and Bayesian confidence gating $G_{\text{conf}}(x)$, followed by non-destructive RMS-aware soft contrast harmonization and noise-adaptive YCbCr precision chrominance reconstruction.
+
+---
+
+## Qualitative Results
+
+All results below are produced with **one single unified set of hyperparameters** (`ddim_steps=20`, zero training, zero task switches).
+
+### RoadScene — Infrared–Visible Fusion
+
+| | `FLIR_08865` | `FLIR_09437` | `FLIR_06430` | `FLIR_04688` |
+| :---: | :---: | :---: | :---: | :---: |
+| **Infrared** | ![](docs/assets/roadscene/FLIR_08865_src1.jpg) | ![](docs/assets/roadscene/FLIR_09437_src1.jpg) | ![](docs/assets/roadscene/FLIR_06430_src1.jpg) | ![](docs/assets/roadscene/FLIR_04688_src1.jpg) |
+| **Visible** | ![](docs/assets/roadscene/FLIR_08865_src2.jpg) | ![](docs/assets/roadscene/FLIR_09437_src2.jpg) | ![](docs/assets/roadscene/FLIR_06430_src2.jpg) | ![](docs/assets/roadscene/FLIR_04688_src2.jpg) |
+| **FreedomDiVe** | ![](docs/assets/roadscene/FLIR_08865_fused.jpg) | ![](docs/assets/roadscene/FLIR_09437_fused.jpg) | ![](docs/assets/roadscene/FLIR_06430_fused.jpg) | ![](docs/assets/roadscene/FLIR_04688_fused.jpg) |
+
+### Lytro-Color — Multi-Focus Fusion
+
+| | `lytro-06` | `lytro-12` | `lytro-14` | `lytro-19` |
+| :---: | :---: | :---: | :---: | :---: |
+| **Near-Focus** | ![](docs/assets/lytro_color/lytro-06_src1.jpg) | ![](docs/assets/lytro_color/lytro-12_src1.jpg) | ![](docs/assets/lytro_color/lytro-14_src1.jpg) | ![](docs/assets/lytro_color/lytro-19_src1.jpg) |
+| **Far-Focus** | ![](docs/assets/lytro_color/lytro-06_src2.jpg) | ![](docs/assets/lytro_color/lytro-12_src2.jpg) | ![](docs/assets/lytro_color/lytro-14_src2.jpg) | ![](docs/assets/lytro_color/lytro-19_src2.jpg) |
+| **FreedomDiVe** | ![](docs/assets/lytro_color/lytro-06_fused.jpg) | ![](docs/assets/lytro_color/lytro-12_fused.jpg) | ![](docs/assets/lytro_color/lytro-14_fused.jpg) | ![](docs/assets/lytro_color/lytro-19_fused.jpg) |
+
+### MEFB — Multi-Exposure Fusion
+
+| | `Balloons` | `Venice` | `Room` | `Kluki` |
+| :---: | :---: | :---: | :---: | :---: |
+| **Under-Exposed** | ![](docs/assets/mefb/Balloons_src1.jpg) | ![](docs/assets/mefb/Venice_src1.jpg) | ![](docs/assets/mefb/Room_src1.jpg) | ![](docs/assets/mefb/Kluki_src1.jpg) |
+| **Over-Exposed** | ![](docs/assets/mefb/Balloons_src2.jpg) | ![](docs/assets/mefb/Venice_src2.jpg) | ![](docs/assets/mefb/Room_src2.jpg) | ![](docs/assets/mefb/Kluki_src2.jpg) |
+| **FreedomDiVe** | ![](docs/assets/mefb/Balloons_fused.jpg) | ![](docs/assets/mefb/Venice_fused.jpg) | ![](docs/assets/mefb/Room_fused.jpg) | ![](docs/assets/mefb/Kluki_fused.jpg) |
 
 ---
 
@@ -49,6 +79,7 @@ FreedomDiVe/
 ├── requirements.txt
 ├── docs/
 │   ├── FreedomDiVe_Methodology_v3.pdf       # Full methodology, theorems, proofs & Algorithm 1
+│   ├── assets/                              # Qualitative fusion gallery (RoadScene, Lytro, MEFB)
 │   └── tables/
 │       ├── table_sota_comparison.pdf        # Quantitative SOTA comparison (PDF & .tex)
 │       ├── table_ablation_study.pdf         # Clean + Noisy leave-one-out ablation (PDF & .tex)
@@ -147,7 +178,7 @@ python scripts/fuse.py \
     --output outputs/FLIR_08865_fused.png
 ```
 
-### Batch Inference (Benchmark or Custom Directories)
+### Batch Inference
 
 ```bash
 # Run on a standard benchmark dataset
@@ -175,7 +206,7 @@ fused = engine.fuse(u, v)
 
 ## Evaluation & Reproducing Paper Tables
 
-### Quantitative Evaluation (Clean & Noisy)
+### Quantitative Evaluation
 
 ```bash
 # Evaluate across all 3 clean benchmarks (Lytro-Color, MEFB, RoadScene)
@@ -200,9 +231,11 @@ python scripts/generate_tables_pdf.py
 
 ---
 
-## Benchmark Summary (Unified v3.0 Hyperparameters)
+## Benchmark Summary
 
-### Clean Standard Benchmarks (`ddim_steps=20`, zero task switches)
+### Clean Standard Benchmarks
+
+Evaluated across all three standard benchmarks with unified hyperparameters (`ddim_steps=20`, zero task switches):
 
 | Dataset | Task | Pairs | SCD ↑ | AG ↑ | EN ↑ | SD ↑ | SF ↑ | Qabf ↑ | VIFF ↑ | CF ↑ |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -210,7 +243,9 @@ python scripts/generate_tables_pdf.py
 | **MEFB** | MEF (≤1024px) | 22 | 0.484 | **9.51** | **7.27** | 51.94 | 22.47 | 0.8103 | 0.9119 | 42.8 |
 | **RoadScene** | IVF (500px) | 52 | 1.591 | 6.31 | 7.16 | 41.73 | 14.33 | 0.5937 | 0.4309 | 22.9 |
 
-### Noisy-Sensor Leave-One-Out Highlights ($\sigma = 25/255$, evaluated vs. clean ground truth)
+### Noisy-Sensor Leave-One-Out Highlights
+
+Evaluated under additive Gaussian sensor noise ($\sigma = 25/255$) against clean full-model references:
 
 | Variant | Lytro PSNR ↑ / Noise ↓ | MEFB PSNR ↑ / Noise ↓ | RoadScene PSNR ↑ / Qabf ↑ / Noise ↓ |
 |---|---:|---:|---:|
